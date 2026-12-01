@@ -1,5 +1,6 @@
 import * as Device from "expo-device";
-import { Platform, StyleSheet } from "react-native";
+import { useState } from "react";
+import { Platform, Pressable, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { AnimatedIcon } from "@/components/animated-icon";
@@ -29,6 +30,8 @@ function getDevMenuHint() {
 }
 
 export default function HomeScreen() {
+  const [count, setCount] = useState(0);
+
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
@@ -37,6 +40,17 @@ export default function HomeScreen() {
           <ThemedText type="title" style={styles.title}>
             สวัสดี Tossapon
           </ThemedText>
+          <Pressable onPress={() => setCount((c) => c + 1)}>
+            {({ pressed }) => (
+              <ThemedView
+                type={pressed ? "backgroundSelected" : "backgroundElement"}
+                style={styles.button}
+              >
+                <ThemedText>กดฉัน</ThemedText>
+              </ThemedView>
+            )}
+          </Pressable>
+          <ThemedText>กดไปแล้ว {count} ครั้ง</ThemedText>
         </ThemedView>
 
         <ThemedText type="code" style={styles.code}>
@@ -84,6 +98,11 @@ const styles = StyleSheet.create({
   },
   title: {
     textAlign: "center",
+  },
+  button: {
+    paddingHorizontal: Spacing.four,
+    paddingVertical: Spacing.two,
+    borderRadius: Spacing.four,
   },
   code: {
     textTransform: "uppercase",
